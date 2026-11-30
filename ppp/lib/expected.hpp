@@ -13,4 +13,6 @@ template <typename F> void expect(F condition, const std::string& message)
     }
 }
 
+void error(const std::string&);
+
 #endif
