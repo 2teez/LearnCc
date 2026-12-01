@@ -26,11 +26,18 @@ int main(int argc, char** argv)
     // use reversed function
     reversed(nums);
     prints(nums, "Original vector after reversed function: ");
+    //
+    // using strings
+    std::vector<std::string> langs = {"clojure", "java", "odin", "cpp"};
+    prints(langs, "Originals Strings: ");
+    reversed(langs);
+    prints(langs, "Originals are now reversed! ");
 
     return 0;
 }
 
-auto prints(const std::vector<int>& vec, const std::string& msg) -> void
+template <typename T>
+auto prints(const std::vector<T>& vec, const std::string& msg) -> void
 {
     std::cout << msg << " {";
     for (auto i = 0; i < vec.size(); ++i)
@@ -45,7 +52,8 @@ auto prints(const std::vector<int>& vec, const std::string& msg) -> void
     return;
 }
 
-void swap(int& first_val, int& second_val)
+template <typename T>
+void swap(T& first_val, T& second_val)
 // pass two reference values and change them
 {
     auto temp = first_val;
@@ -53,7 +61,8 @@ void swap(int& first_val, int& second_val)
     second_val = temp;
 }
 
-void reversed(std::vector<int>& vec)
+template <typename T>
+void reversed(std::vector<T>& vec)
 // reversed a vector of ints; pass a reference but change the original ds
 {
     if (vec.size() == 0)
@@ -72,11 +81,12 @@ void reversed(std::vector<int>& vec)
     }
 }
 
-auto reverse(const std::vector<int>& vec) -> std::vector<int>
+template <typename T>
+auto reverse(const std::vector<T>& vec) -> std::vector<T>
 // reverse a vector of ints and unaffect the original vector
 // return a new local vector
 {
-    std::vector<int> n_vec;
+    std::vector<T> n_vec;
     if (vec.size() == 0)
     {
         return n_vec;
