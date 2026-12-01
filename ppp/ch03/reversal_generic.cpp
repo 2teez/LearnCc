@@ -71,12 +71,9 @@ void reversed(std::vector<T>& vec)
     }
     for (auto i = 0; i < vec.size(); ++i)
     {
-        for (auto j = 0; j < vec.size(); ++j)
+        for (auto j = i; j < vec.size(); ++j)
         {
-            if (vec[i] > vec[j])
-            {
-                swap(vec[i], vec[j]);
-            }
+            swap(vec[i], vec[j]);
         }
     }
 }
