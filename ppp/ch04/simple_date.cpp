@@ -32,6 +32,26 @@ enum class Month
     dec
 };
 
+Month int_to_month(int);
+
+inline int to_int(Month m)
+{
+    return static_cast<int>(m);
+}
+
+Month operator++(Month& m)
+{
+    m = m == (Month::dec) ? Month::jan : Month{to_int(m) + 1};
+    return m;
+}
+
+std::ostream& operator<<(std::ostream& os, Month& m)
+{
+    std::vector<std::string> months{"",    "jan", "feb", "mar", "apr", "may", "jun",
+                                    "jul", "aug", "sep", "oct", "nov", "dec"};
+    return os << months[to_int(m)];
+}
+
 class Date
 {
   public:
@@ -86,12 +106,6 @@ bool Date::is_invalid()
 }
 
 void error(const std::string&);
-inline int to_int(Month& m)
-{
-    return static_cast<int>(m);
-}
-
-Month int_to_month(int);
 
 int main(int argc, char** argv)
 {
@@ -102,8 +116,10 @@ int main(int argc, char** argv)
     std::cout << birthday;
     //
     Month jan{Month::jan};
-    std::cout << to_int(jan) << "\n";
+    std::cout << jan << " , " << to_int(jan) << "\n";
     // using invalid date
+    ++jan;
+    std::cout << jan << '\n';
     try
     {
         Date bad_birthday{2011, -3, 21};
