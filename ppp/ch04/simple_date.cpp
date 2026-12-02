@@ -5,7 +5,32 @@
 #include <stdexcept>
 import std;
 
-void error(const std::string&);
+enum class Day
+{
+    monday = 1,
+    tuesday,
+    wednesday,
+    thursday,
+    friday,
+    saturday,
+    sunday
+};
+
+enum class Month
+{
+    jan = 1,
+    feb,
+    mar,
+    apr,
+    may,
+    jun,
+    jul,
+    aug,
+    sep,
+    oct,
+    nov,
+    dec
+};
 
 class Date
 {
@@ -60,6 +85,14 @@ bool Date::is_invalid()
     return month < 0 || month > 11;
 }
 
+void error(const std::string&);
+inline int to_int(Month& m)
+{
+    return static_cast<int>(m);
+}
+
+Month int_to_month(int);
+
 int main(int argc, char** argv)
 {
 
@@ -68,6 +101,8 @@ int main(int argc, char** argv)
     birthday.add_day(5);
     std::cout << birthday;
     //
+    Month jan{Month::jan};
+    std::cout << to_int(jan) << "\n";
     // using invalid date
     try
     {
@@ -80,6 +115,15 @@ int main(int argc, char** argv)
     }
 
     return 0;
+}
+
+Month int_to_month(int x)
+{
+    if (x < to_int(Month::jan) || x > to_int(Month::dec))
+    {
+        error("bad month");
+    }
+    return Month{x};
 }
 
 void error(const std::string& err)
