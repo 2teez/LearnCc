@@ -48,8 +48,9 @@ int main(int argc, char** argv)
 {
 
     Date birthday{2020, 3, 3};
+    std::cout << birthday;
     birthday.add_day(5);
-    std::cout << birthday.get_day() << '\n';
+    std::cout << birthday;
 
     return 0;
 }
