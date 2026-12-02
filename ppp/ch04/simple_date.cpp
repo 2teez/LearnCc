@@ -2,11 +2,17 @@
 
 // A complete C++ Program
 #include <ostream>
+#include <stdexcept>
 import std;
+
+void error(const std::string&);
 
 class Date
 {
   public:
+    class Invalid
+    {
+    };
     Date(int year, int month, int day);
     void add_day(int day);
     int get_day()
@@ -23,6 +29,7 @@ class Date
     }
 
     friend std::ostream& operator<<(std::ostream& os, Date& d);
+    bool is_invalid();
 
   private:
     int year, month, day;
@@ -30,6 +37,10 @@ class Date
 
 Date::Date(int year, int month, int day) : year{year}, month{month}, day{day}
 {
+    if (is_invalid())
+    {
+        throw Invalid{};
+    }
 }
 
 void Date::add_day(int day)
@@ -44,6 +55,11 @@ std::ostream& operator<<(std::ostream& os, Date& d)
     return os;
 }
 
+bool Date::is_invalid()
+{
+    return month < 0 || month > 11;
+}
+
 int main(int argc, char** argv)
 {
 
@@ -51,6 +67,22 @@ int main(int argc, char** argv)
     std::cout << birthday;
     birthday.add_day(5);
     std::cout << birthday;
+    //
+    // using invalid date
+    try
+    {
+        Date bad_birthday{2011, -3, 21};
+        std::cout << bad_birthday;
+    }
+    catch (Date::Invalid di)
+    {
+        error("Invalid Date");
+    }
 
     return 0;
+}
+
+void error(const std::string& err)
+{
+    throw std::runtime_error(err);
 }
