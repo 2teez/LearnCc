@@ -15,6 +15,8 @@ class Rational
     int numerator() const;
     int denominator() const;
 
+    double to_double() const;
+
     friend Rational operator+(const Rational&, const Rational&);
     friend bool operator==(const Rational&, const Rational&);
     friend bool operator!=(const Rational&, const Rational&);
@@ -25,5 +27,10 @@ class Rational
     int _numerator{1};
     int _denominator{1};
 };
+
+namespace rational::util
+{
+Rational from_decimal(double num);
+}
 
 #endif //__RATIONAL__H__
