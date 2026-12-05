@@ -21,6 +21,12 @@ int main()
     std::string output_filename = get_filename("Enter a filename to copy to: ");
     check_filename("Invalid filename.\nEnter a valid filename.\n", output_filename);
 
+    // check the name of the input_file and output_file
+    if (input_filename == output_filename)
+    {
+        throw std::runtime_error{"Can't overwrite the files."};
+    }
+
     std::ofstream output_file{output_filename};
     check_file(output_file);
 
@@ -28,6 +34,11 @@ int main()
     while (std::getline(input_file, line))
     {
         output_file << line << '\n';
+    }
+
+    if (!output_file)
+    {
+        throw std::runtime_error{"Error writing to output file."};
     }
 
     return 0;
