@@ -1,36 +1,33 @@
 // file_copy.cpp
 
 // A complete C++ Program
+#include <fstream>
 import std;
 #include <stdexcept>
 
-void check_filename(std::string&);
+void check_filename(const std::string&, std::string&);
 std::string get_filename(const std::string&);
+void check_file(const std::ios&);
 
 int main()
 {
 
     std::string input_filename = get_filename("Enter a filename to copy: ");
-    check_filename(input_filename);
+    check_filename("Invalid filename.\nEnter a valid filename.\n", input_filename);
 
     std::ifstream input_file{input_filename};
-    if (!input_file)
-    {
-        throw std::runtime_error{"Invalid filename: " + input_filename};
-    }
+    check_file(input_file);
 
     std::string output_filename = get_filename("Enter a filename to copy to: ");
-    check_filename(output_filename);
+    check_filename("Invalid filename.\nEnter a valid filename.\n", output_filename);
 
-    std::ofstream out_file{output_filename};
-    if (!out_file)
-    {
-        throw std::runtime_error{"Can't open filename: " + output_filename};
-    }
+    std::ofstream output_file{output_filename};
+    check_file(output_file);
+
     std::string line;
     while (std::getline(input_file, line))
     {
-        out_file << line << '\n';
+        output_file << line << '\n';
     }
 
     return 0;
@@ -44,13 +41,20 @@ std::string get_filename(const std::string& msg)
     return filename;
 }
 
-void check_filename(std::string& filename)
+void check_filename(const std::string& msg, std::string& filename)
 {
-    while (filename == "")
+    while (filename.empty())
     {
-        std::println("File name is empty.");
-        std::println("Enter filename to be read: ");
+        std::cout << msg;
         std::cin >> filename;
     }
     return;
+}
+
+void check_file(const std::ios& fs)
+{
+    if (!fs)
+    {
+        throw std::runtime_error{"Can't open filename: "};
+    }
 }
