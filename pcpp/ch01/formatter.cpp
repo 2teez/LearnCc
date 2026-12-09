@@ -20,7 +20,7 @@ struct Person
 
 std::ostream& operator<<(std::ostream& os, const Person& person)
 {
-    return os << person.name << ", " << person.age << '\n';
+    return os << person.name << ", " << person.age;
 }
 } // namespace person
 
