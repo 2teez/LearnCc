@@ -82,6 +82,7 @@ template <typename T>
 Stack<T>::~Stack()
 {
     delete[] data;
+    data = nullptr;
 }
 } // namespace pointer
 
