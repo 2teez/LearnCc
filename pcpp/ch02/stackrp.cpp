@@ -12,6 +12,11 @@ class Stack
 {
   public:
     Stack(std::size_t);
+    Stack(Stack&) = delete;
+    Stack& operator=(Stack&) = delete;
+    Stack(Stack&&) = delete;
+    Stack& operator=(Stack&&) = delete;
+    Stack() = delete;
     ~Stack();
     void push(T);
     T pop();
