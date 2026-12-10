@@ -12,8 +12,8 @@ class Stack
 {
   public:
     explicit Stack(std::size_t);
-    Stack(Stack&) = delete;
-    Stack& operator=(Stack&) = delete;
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
     Stack(Stack&&) = delete;
     Stack& operator=(Stack&&) = delete;
     Stack() = delete;
@@ -21,6 +21,8 @@ class Stack
     void push(T);
     T pop();
     const T& peek() const;
+    bool is_empty() const;
+    bool is_full() const;
 
   private:
     std::size_t size{0};
@@ -29,14 +31,15 @@ class Stack
 };
 
 template <typename T>
-Stack<T>::Stack(std::size_t n_size) : size{0}, capacity{n_size}, data{new T[n_size]}
+Stack<T>::Stack(std::size_t n_size)
+    : size{0}, capacity{n_size == 0 ? 5 : n_size}, data{new T[capacity]}
 {
 }
 
 template <typename T>
 void Stack<T>::push(T value)
 {
-    if (size >= capacity)
+    if (is_full())
     {
         throw std::out_of_range{"Can't add to full stack. Use a bigger one"};
     }
@@ -46,7 +49,7 @@ void Stack<T>::push(T value)
 template <typename T>
 T Stack<T>::pop()
 {
-    if (size <= 0)
+    if (is_empty())
     {
         throw std::runtime_error{"Can't delete from an empty stack."};
     }
@@ -61,6 +64,18 @@ const T& Stack<T>::peek() const
         throw std::runtime_error{"Empty stack"};
     }
     return data[size - 1];
+}
+
+template <typename T>
+bool Stack<T>::is_empty() const
+{
+    return size == 0;
+}
+
+template <typename T>
+bool Stack<T>::is_full() const
+{
+    return size >= capacity;
 }
 
 template <typename T>
