@@ -11,7 +11,7 @@ template <typename T>
 class Stack
 {
   public:
-    Stack(std::size_t);
+    explicit Stack(std::size_t);
     Stack(Stack&) = delete;
     Stack& operator=(Stack&) = delete;
     Stack(Stack&&) = delete;
